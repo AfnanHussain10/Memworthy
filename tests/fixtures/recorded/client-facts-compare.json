@@ -1,0 +1,2220 @@
+{
+ "memworthy_fixtures": 1,
+ "synthetic": false,
+ "entries": {
+  "07b23ccb0eecc8eaadcda59f878f1d27bbd6738278ff2d180cceb988bb2409cd": {
+   "state": "New message: The client needs Arabic and English versions of the app.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.91,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.19,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "none",
+     "probabilities": {
+      "m0": 0.0,
+      "none": 1.0
+     },
+     "confidence": 1.0
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.91
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.19
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1.0,
+      "probabilities": {
+       "m0": 0.0,
+       "none": 1.0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 488,
+     "output_tokens": 97
+    }
+   },
+   "latency_ms": 754,
+   "recorded_at": "2026-11-27T11:16:54.830207+00:00"
+  },
+  "0a954d7b2e32a06ff185a71adab80a77c35063c868657558b30fa35e63bf72ee": {
+   "state": "New message: The client moved their office to Business Bay.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.83,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.14,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.87,
+      "none": 0.13
+     },
+     "confidence": 0.74
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.83
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.14
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.74,
+      "probabilities": {
+       "m0": 0.87,
+       "none": 0.13
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 486,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 822,
+   "recorded_at": "2026-11-27T11:16:54.888907+00:00"
+  },
+  "0ad84e0d2f3009b97c7bd174bd46b7704b4c9fc63b1b5aeb99f7a4c1e604a425": {
+   "state": "New message: The client wants the project finished by March.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's deadline is March.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.86,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.17,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.84,
+      "none": 0.16
+     },
+     "confidence": 0.68
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.86
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.17
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.68,
+      "probabilities": {
+       "m0": 0.84,
+       "none": 0.16
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 483,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 890,
+   "recorded_at": "2026-11-27T11:16:54.943378+00:00"
+  },
+  "0df287fa30829881d0dfbb62f3e4376d64abcd92f0453e26b0b2e051891f29dd": {
+   "state": "New message: The client has a budget of 2M AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.9,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.74,
+      "none": 0.26
+     },
+     "confidence": 0.48
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.9
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.48,
+      "probabilities": {
+       "m0": 0.74,
+       "none": 0.26
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 463,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 1099,
+   "recorded_at": "2026-11-27T11:16:52.933637+00:00"
+  },
+  "1b1ef255b3f6747eb590a1bbabf23af88f762279ab5a815e44c7351005e74191": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The main point of contact at the client is Sara Khan.\n\nNew message: Sara Khan is the client's main contact.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.97,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.97
+     }
+    },
+    "usage": {
+     "input_tokens": 341,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 756,
+   "recorded_at": "2026-11-27T11:16:52.636324+00:00"
+  },
+  "24e04b58d04a3827b346f4f7a3209cbc40db8c2ddf01d8f76a223701ce998bdf": {
+   "state": "New message: Sara Khan is the client's main contact.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The main point of contact at the client is Sara Khan.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.88,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.91,
+      "none": 0.09
+     },
+     "confidence": 0.82
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.88
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.82,
+      "probabilities": {
+       "m0": 0.91,
+       "none": 0.09
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 463,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 998,
+   "recorded_at": "2026-11-27T11:16:52.873487+00:00"
+  },
+  "3958f11bb17c787954cdd7229421e9b07be174756d1e2a040ab34bcd06ed2a06": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's office is located in Dubai Marina.\n\nNew message: Their office is in Dubai Marina.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.97,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.97
+     }
+    },
+    "usage": {
+     "input_tokens": 337,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 756,
+   "recorded_at": "2026-11-27T11:16:52.618615+00:00"
+  },
+  "3cd43d70a02432b76f7d012ab3fde8e035458a004774bd2e47145fdae94612f7": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's deadline is March.\n\nNew message: The client wants the project finished by March.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.92,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.92
+     }
+    },
+    "usage": {
+     "input_tokens": 336,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 1050,
+   "recorded_at": "2026-11-27T11:16:52.921243+00:00"
+  },
+  "3f536ae7932ec0d12ae5d4460e3d943c45f5a597ca7b4b4770f9edf88ecf847b": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's office is located in Dubai Marina.\n\nNew message: The client moved their office to Business Bay.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.02,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.02
+     }
+    },
+    "usage": {
+     "input_tokens": 339,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 1035,
+   "recorded_at": "2026-11-27T11:16:52.933151+00:00"
+  },
+  "4bcdf5e36edb448db03badcbcec7718e9bcc498136c30a0357ddc58b04d56e78": {
+   "state": "New message: The client prefers weekly status calls on Mondays.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.94,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.18,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "none",
+     "probabilities": {
+      "m0": 0.0,
+      "none": 1.0
+     },
+     "confidence": 1.0
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.94
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.18
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1.0,
+      "probabilities": {
+       "m0": 0.0,
+       "none": 1.0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 486,
+     "output_tokens": 97
+    }
+   },
+   "latency_ms": 814,
+   "recorded_at": "2026-11-27T11:16:55.439674+00:00"
+  },
+  "5d4d0ac9f39fe211a5b95c24f5aa09ccb47260aaea4b38476d5ccc2b8f31f24f": {
+   "state": "New message: The client moved their office to Business Bay.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.83,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.87,
+      "none": 0.13
+     },
+     "confidence": 0.74
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.83
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.74,
+      "probabilities": {
+       "m0": 0.87,
+       "none": 0.13
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 461,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 754,
+   "recorded_at": "2026-11-27T11:16:52.647264+00:00"
+  },
+  "5edab85735f8ba8eb5bdb6997368ee45f4f656a0340e8efcb10852cb7412409b": {
+   "state": "New message: The client raised their budget to 3 million AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.88,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.98,
+      "none": 0.02
+     },
+     "confidence": 0.96
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.88
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.96,
+      "probabilities": {
+       "m0": 0.98,
+       "none": 0.02
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 463,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 757,
+   "recorded_at": "2026-11-27T11:16:52.642112+00:00"
+  },
+  "6a24d4cc113a504453cba49b88e97fcd38cdafe99727dc7eaed3887f4e41dafd": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's budget is 2 million AED.\n\nNew message: The client raised their budget to 3 million AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.01,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.01
+     }
+    },
+    "usage": {
+     "input_tokens": 341,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 1046,
+   "recorded_at": "2026-11-27T11:16:52.934925+00:00"
+  },
+  "6c30ebf3b62c9261d57e9052b4d402b5ad54a0c6e4f73a71cbc7e684fae2b0ab": {
+   "state": "New message: The client wants the project finished by March.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's deadline is March.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.85,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.81,
+      "none": 0.19
+     },
+     "confidence": 0.62
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.85
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.62,
+      "probabilities": {
+       "m0": 0.81,
+       "none": 0.19
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 458,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 1067,
+   "recorded_at": "2026-11-27T11:16:52.933589+00:00"
+  },
+  "6c854e0bd941dbdb44a3db6324ac3fa9f56c9ec972e5eca87944d8922d45d88b": {
+   "state": "New message: Their office is in Dubai Marina.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.7,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.79,
+      "none": 0.21
+     },
+     "confidence": 0.58
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.7
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.58,
+      "probabilities": {
+       "m0": 0.79,
+       "none": 0.21
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 459,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 1014,
+   "recorded_at": "2026-11-27T11:16:52.871494+00:00"
+  },
+  "73d190e1566be39ba052adad54f6da0e3e22a8c9a746b8251d58dd117d3f33dd": {
+   "state": "New message: The client's budget is 2 million AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.92,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.17,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.92
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.17
+     }
+    },
+    "usage": {
+     "input_tokens": 390,
+     "output_tokens": 68
+    }
+   },
+   "latency_ms": 526,
+   "recorded_at": "2026-11-27T11:16:53.442780+00:00"
+  },
+  "756f9345e7b1123a64243d70d7c8cf87a3639d203de826f6fd3fde4be325e104": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's budget is 2 million AED.\n\nNew message: The client needs Arabic and English versions of the app.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.02,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.02
+     }
+    },
+    "usage": {
+     "input_tokens": 341,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 990,
+   "recorded_at": "2026-11-27T11:16:52.915842+00:00"
+  },
+  "838ded3e8c373d8f00895f851ace2718bb7fa3cbf8680d0bd9b82a0f0b9b383e": {
+   "state": "New message: Their office is in Dubai Marina.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.69,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.19,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.84,
+      "none": 0.16
+     },
+     "confidence": 0.68
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.69
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.19
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.68,
+      "probabilities": {
+       "m0": 0.84,
+       "none": 0.16
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 484,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 582,
+   "recorded_at": "2026-11-27T11:16:54.630409+00:00"
+  },
+  "a24d9d151c232ef63b8ed342cf0fe37eb62e49fd05baecc677cdaff2070fb9bb": {
+   "state": "New message: The client prefers weekly status calls on Mondays.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's office is located in Dubai Marina.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.93,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "none",
+     "probabilities": {
+      "m0": 0.0,
+      "none": 1.0
+     },
+     "confidence": 1.0
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.93
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1.0,
+      "probabilities": {
+       "m0": 0.0,
+       "none": 1.0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 461,
+     "output_tokens": 80
+    }
+   },
+   "latency_ms": 855,
+   "recorded_at": "2026-11-27T11:16:53.744276+00:00"
+  },
+  "b0d1b659d796d8aa3cbe174d9fb0f1524ba7cdf8ef168d4e1d961ef66a1e785a": {
+   "state": "New message: Sara Khan is the client's main contact.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The main point of contact at the client is Sara Khan.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.87,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.21,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.9,
+      "none": 0.1
+     },
+     "confidence": 0.8
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.87
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.21
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.8,
+      "probabilities": {
+       "m0": 0.9,
+       "none": 0.1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 488,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 830,
+   "recorded_at": "2026-11-27T11:16:54.888209+00:00"
+  },
+  "b16a68b6a7198bf02b9f1a81ec28de8187bd5a27b7e7402f4cd1cdd02779a117": {
+   "state": "New message: The client has a budget of 2M AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.9,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.17,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.77,
+      "none": 0.23
+     },
+     "confidence": 0.54
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.9
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.17
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.54,
+      "probabilities": {
+       "m0": 0.77,
+       "none": 0.23
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 488,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 877,
+   "recorded_at": "2026-11-27T11:16:54.909002+00:00"
+  },
+  "c788da3e0455d70d36662df0cca2bdb4d36bbe09d9303ea424a80fbfcb0bda22": {
+   "state": "New message: The client pushed the deadline to June.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's deadline is March.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.7,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.16,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.93,
+      "none": 0.07
+     },
+     "confidence": 0.86
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.7
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.16
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.86,
+      "probabilities": {
+       "m0": 0.93,
+       "none": 0.07
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 482,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 539,
+   "recorded_at": "2026-11-27T11:16:54.610283+00:00"
+  },
+  "db31f3ee689d5978ca6e658f02abe453eca2d9cadc20f43a7854f5b6c2d5c19b": {
+   "state": "New message: The client raised their budget to 3 million AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.88,
+     "probabilities": null,
+     "confidence": null
+    },
+    "restates": {
+     "name": "restates",
+     "value": 0.11,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.97,
+      "none": 0.03
+     },
+     "confidence": 0.94
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.88
+     },
+     "restates": {
+      "type": "noul",
+      "noul": 0.11
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.94,
+      "probabilities": {
+       "m0": 0.97,
+       "none": 0.03
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 488,
+     "output_tokens": 98
+    }
+   },
+   "latency_ms": 850,
+   "recorded_at": "2026-11-27T11:16:54.912777+00:00"
+  },
+  "f1a8bccdd39886b8cb5de7277a924a207273d476de0a038be16bb5c8b49ee5d6": {
+   "state": "New message: The client needs Arabic and English versions of the app.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's budget is 2 million AED.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.91,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "none",
+     "probabilities": {
+      "m0": 0.0,
+      "none": 1.0
+     },
+     "confidence": 1.0
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.91
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1.0,
+      "probabilities": {
+       "m0": 0.0,
+       "none": 1.0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 463,
+     "output_tokens": 80
+    }
+   },
+   "latency_ms": 995,
+   "recorded_at": "2026-11-27T11:16:52.915887+00:00"
+  },
+  "f21f7df557214405e01333d1d208cd484f2140ebbd6dd0e4f3b6a0947a55d236": {
+   "state": "New message: The client pushed the deadline to June.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    },
+    {
+     "name": "conflict",
+     "kind": "choice",
+     "prompt": "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else.",
+     "options": {
+      "m0": "The client's deadline is March.",
+      "none": "No existing memory is updated or contradicted"
+     },
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.69,
+     "probabilities": null,
+     "confidence": null
+    },
+    "conflict": {
+     "name": "conflict",
+     "value": "m0",
+     "probabilities": {
+      "m0": 0.93,
+      "none": 0.07
+     },
+     "confidence": 0.86
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.69
+     },
+     "conflict": {
+      "type": "choice",
+      "choice": "m0",
+      "confidence": 0.86,
+      "probabilities": {
+       "m0": 0.93,
+       "none": 0.07
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 457,
+     "output_tokens": 81
+    }
+   },
+   "latency_ms": 1003,
+   "recorded_at": "2026-11-27T11:16:52.915789+00:00"
+  },
+  "f6a3a850f94d803fbc6c37eebd0f3c7c6288abaa404862630b9ad4e486bcb1b6": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's office is located in Dubai Marina.\n\nNew message: The client prefers weekly status calls on Mondays.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.01,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.01
+     }
+    },
+    "usage": {
+     "input_tokens": 339,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 827,
+   "recorded_at": "2026-11-27T11:16:53.729824+00:00"
+  },
+  "fac023c868155eb0e546379daddbbf636ec7a0f591c60fed3b758e61d49cf367": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's deadline is March.\n\nNew message: The client pushed the deadline to June.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.02,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.02
+     }
+    },
+    "usage": {
+     "input_tokens": 335,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 743,
+   "recorded_at": "2026-11-27T11:16:52.649085+00:00"
+  },
+  "fc36ef39444761b7603dc5de15954035c87472da7bbdc35b0262a129a65021e6": {
+   "state": "Already stored memories (for comparison only; every question is about the new information below, not about these):\nm0: The client's budget is 2 million AED.\n\nNew message: The client has a budget of 2M AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "restates",
+     "kind": "noul",
+     "prompt": "Does the new information say the same thing as an already stored memory, adding nothing new?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "restates": {
+     "name": "restates",
+     "value": 0.97,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "restates": {
+      "type": "noul",
+      "noul": 0.97
+     }
+    },
+    "usage": {
+     "input_tokens": 341,
+     "output_tokens": 21
+    }
+   },
+   "latency_ms": 792,
+   "recorded_at": "2026-11-27T11:16:52.645213+00:00"
+  }
+ }
+}

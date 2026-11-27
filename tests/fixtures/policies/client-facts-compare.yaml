@@ -1,0 +1,37 @@
+# Test policy for comparison signals: `restates` sees the stored memories (compare: true),
+# so a restated fact merges instead of superseding. Recorded answers:
+# tests/fixtures/recorded/client-facts-compare.json (memworthy record ... tests --out ...).
+policy: client-facts-compare
+version: "1.0"
+description: Facts about a client; restatements of a stored fact merge, changes supersede.
+types:
+  fact: A fact about the client (budget, location, requirements, timeline, contacts)
+  noise: Small talk or nothing worth keeping
+signals:
+  worth_keeping: {noul: "Is this a fact about the client worth remembering?"}
+  restates:
+    noul: "Does the new information say the same thing as an already stored memory, adding nothing new?"
+    compare: true
+rules:
+  - {name: noise, when: "type == 'noise' or worth_keeping < 0.5", then: reject}
+  - {name: duplicate, when: "restates > 0.7 and conflict", then: merge}
+  - {name: replaces, when: "conflict and conflict.p > 0.7", then: supersede}
+  - {else: store}
+conflict:
+  k: 5
+  prompt: "Which stored memory is about the same thing as the new information (the same fact, whether restated, changed or contradicted)? Pick none if it is about something else."
+tests:
+  # Restatements: same meaning, different wording
+  - {input: "The client has a budget of 2M AED.", subject: client, existing: ["The client's budget is 2 million AED."], expect: merge}
+  - {input: "Their office is in Dubai Marina.", subject: client, existing: ["The client's office is located in Dubai Marina."], expect: merge}
+  - {input: "The client wants the project finished by March.", subject: client, existing: ["The client's deadline is March."], expect: merge}
+  - {input: "Sara Khan is the client's main contact.", subject: client, existing: ["The main point of contact at the client is Sara Khan."], expect: merge}
+  # Changes: same subject, new value
+  - {input: "The client raised their budget to 3 million AED.", subject: client, existing: ["The client's budget is 2 million AED."], expect: supersede}
+  - {input: "The client moved their office to Business Bay.", subject: client, existing: ["The client's office is located in Dubai Marina."], expect: supersede}
+  - {input: "The client pushed the deadline to June.", subject: client, existing: ["The client's deadline is March."], expect: supersede}
+  # New facts next to unrelated stored ones
+  - {input: "The client needs Arabic and English versions of the app.", subject: client, existing: ["The client's budget is 2 million AED."], expect: store}
+  - {input: "The client prefers weekly status calls on Mondays.", subject: client, existing: ["The client's office is located in Dubai Marina."], expect: store}
+  # Nothing stored yet: compare signal is asked in the single call
+  - {input: "The client's budget is 2 million AED.", subject: client, expect: store}

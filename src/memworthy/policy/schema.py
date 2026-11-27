@@ -21,6 +21,7 @@ class ModelSignal(_Strict):
     options: dict[str, str] | None = None
     levels: list[str] | None = None
     applies_to: list[str] | None = None
+    compare: bool = False  # also sees the conflict shortlist, in a second judge call
 
 
 class CheckSignal(_Strict):

@@ -128,6 +128,13 @@ def lint(policy: Policy) -> list[LintWarning]:
         out.append(LintWarning("unused-conflict", "conflict is enabled but no rule updates, "
                                "merges or supersedes, so no shortlist is ever built",
                                policy.line_of(("conflict",))))
+    if not policy.uses_conflict:
+        for name, msig in policy.model_signals.items():
+            if msig.compare:
+                out.append(LintWarning("compare-without-shortlist", f"signal '{name}' has "
+                                       "compare: true but no shortlist is built (conflict off "
+                                       "or no update/merge/supersede rule), so it never sees "
+                                       "stored memories", policy.line_of(("signals", name))))
     return out
 
 

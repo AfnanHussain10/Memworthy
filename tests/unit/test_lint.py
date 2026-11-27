@@ -61,3 +61,12 @@ def test_similarity_and_str() -> None:
     assert similarity("a short trip", "a trip that is short") == 1.0
     assert str(LintWarning("x", "msg", 3)) == "line 3: [x] msg"
     assert str(LintWarning("x", "msg")) == "[x] msg"
+
+
+def test_compare_signal_without_shortlist_warns() -> None:
+    rule = "  - {name: r, when: \"sure > 0.5 and mood == 'happy'\", then: reject}"
+    text = BASE.format(types="  fact: A durable fact about the person", rules=rule)
+    text = text.replace('statement?"}', 'statement?", compare: true}', 1)
+    assert "compare: true" in text
+    assert "compare-without-shortlist" in codes(text)
+    assert "compare-without-shortlist" not in codes(text.replace("then: reject}", "then: merge}"))

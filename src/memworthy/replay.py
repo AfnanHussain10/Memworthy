@@ -10,15 +10,15 @@ from memworthy.checks.registry import get_check
 from memworthy.engine import (
     CONFLICT_NONE,
     RuleContext,
-    build_questions,
+    ask_judge,
     finish_decision,
     mask,
+    plan_calls,
     questions_hash,
-    render_state,
     run_rules,
     to_signal,
 )
-from memworthy.judges.base import Judge, JudgeError, validate_answers
+from memworthy.judges.base import Judge, JudgeError
 from memworthy.models import Decision, SignalValue
 from memworthy.policy.loader import Policy
 
@@ -104,10 +104,8 @@ def replay_rules(policy: Policy, old: Decision) -> ReplayResult:
 async def rejudge(policy: Policy, old: Decision, judge: Judge) -> ReplayResult:
     """Re-ask the judge (usually a RecordedJudge) with the new policy's questions."""
     shortlist = [old.target] if old.target is not None else []
-    questions = build_questions(policy, shortlist)
     try:
-        result = await judge.judge(render_state(old.candidate), questions)
-        validate_answers(questions, result.answers)
+        questions, result = await ask_judge(judge, plan_calls(policy, old.candidate, shortlist))
     except JudgeError as exc:
         return ReplayResult(old, None, "needs_live", str(exc))
     ctx = _context(policy, old)

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -28,6 +30,11 @@ from memworthy.stores.base import WRITE_ACTIONS, MemoryStore
 
 log = logging.getLogger("memworthy.engine")
 CONFLICT_NONE = "none"
+STATE_FORMAT = 2  # bump when the existing-memories block changes; in questions_hash
+# Scoped and placed first: measured on Jev, a bare "Existing memories:" header or the block
+# after the candidate made more signals answer about the stored memories (docs/decisions.md).
+EXISTING_HEADER = ("Already stored memories (for comparison only; every question is about "
+                   "the new information below, not about these):")
 NEEDS_TARGET = frozenset({"update", "merge", "supersede"})
 METADATA_LINES = {
     "episode_type": "Episode type",
@@ -93,15 +100,22 @@ def _top(probs: dict[str, float]) -> str | None:
     return max(probs, key=lambda k: probs[k]) if probs else None
 
 
-def render_state(c: Candidate) -> str:
+def render_state(c: Candidate, existing: Sequence[Memory] = ()) -> str:
     """Plain-text state sent to the judge, in a fixed order with empty fields omitted.
 
-    Earlier conversation comes first as its own block; the candidate is labeled
+    ``existing`` is the conflict shortlist, given only for the comparison call (signals with
+    ``compare: true``); it comes first as a block of already stored memories with the same
+    ``m0..mN`` ids as the conflict question.
+    Earlier conversation comes next as its own block; the candidate is labeled
     ``New message`` when it is the message itself, else ``Candidate memory`` followed by
     the original message. (Measured on Jev: context placed after the candidate made
     durable facts look short-lived.)
     """
     lines: list[str] = []
+    if existing:
+        lines.append(EXISTING_HEADER)
+        lines += [f"m{i}: {m.text}" for i, m in enumerate(existing)]
+        lines.append("")
     if c.context:
         lines += ["Earlier messages:", c.context, ""]
     is_message = not c.source.text or c.source.text.strip() == c.text.strip()
@@ -139,14 +153,53 @@ def build_questions(policy: Policy, shortlist: list[Memory]) -> list[Question]:
     return qs
 
 
+def compare_names(policy: Policy) -> frozenset[str]:
+    """Model signals that must see the conflict shortlist (``compare: true``)."""
+    return frozenset(n for n, s in policy.model_signals.items() if s.compare)
+
+
+def plan_calls(policy: Policy, candidate: Candidate,
+               shortlist: list[Memory]) -> list[tuple[str, list[Question]]]:
+    """The judge calls for one candidate, as (state, questions) pairs.
+
+    One call with the plain state, as always; when the shortlist is non-empty and the policy
+    has compare signals, those move to a second call whose state starts with the shortlist.
+    Kept apart because, measured on Jev, the block in a shared state skewed other signals.
+    """
+    questions = build_questions(policy, shortlist)
+    compare = compare_names(policy)
+    if not shortlist or not compare:
+        return [(render_state(candidate), questions)]
+    main = [q for q in questions if q.name not in compare]
+    side = [q for q in questions if q.name in compare]
+    return [(render_state(candidate), main), (render_state(candidate, shortlist), side)]
+
+
+async def ask_judge(judge: Judge, calls: list[tuple[str, list[Question]]]
+                    ) -> tuple[list[Question], JudgeResult]:
+    """Run the planned calls concurrently, validate each, and merge their answers."""
+    results = await asyncio.gather(*(judge.judge(state, qs) for state, qs in calls))
+    answers: dict[str, Answer] = {}
+    for (_, qs), res in zip(calls, results, strict=True):
+        validate_answers(qs, res.answers)
+        answers.update(res.answers)
+    questions = [q for _, qs in calls for q in qs]
+    merged = JudgeResult(answers=answers, model=results[0].model,
+                         latency_ms=max(r.latency_ms for r in results))
+    return questions, merged
+
+
 def questions_hash(policy: Policy) -> str:
     """Hash of everything the judge is asked, independent of the candidate."""
-    parts = {
+    parts: dict[str, Any] = {
         "types": dict(policy.spec.types) if len(policy.spec.types) > 1 else {},
-        "signals": {n: s.model_dump(exclude={"applies_to"})
+        "signals": {n: s.model_dump(exclude={"applies_to", "compare"})
                     for n, s in policy.model_signals.items()},
         "conflict": policy.spec.conflict.prompt if policy.uses_conflict else None,
     }
+    compare = compare_names(policy)
+    if compare:  # absent otherwise, so hashes of policies without compare signals are stable
+        parts["compare"] = {"signals": sorted(compare), "state_format": STATE_FORMAT}
     blob = json.dumps(parts, sort_keys=True).encode()
     return hashlib.sha256(blob).hexdigest()[:16]
 
@@ -272,10 +325,9 @@ class Engine:
         shortlist: list[Memory] = []
         if policy.uses_conflict:
             shortlist = await self.store.similar(candidate, policy.spec.conflict.k)
-        questions = build_questions(policy, shortlist)
         try:
-            result: JudgeResult = await self.judge.judge(render_state(candidate), questions)
-            validate_answers(questions, result.answers)
+            questions, result = await ask_judge(
+                self.judge, plan_calls(policy, candidate, shortlist))
         except JudgeError as exc:
             return self._on_error(ctx, str(exc), start, extra)
         except Exception as exc:  # judges must never crash the pipeline
@@ -320,4 +372,5 @@ def _ms(start: float) -> int:
     return int((time.perf_counter() - start) * 1000)
 
 
-__all__ = ["Engine", "RuleContext", "build_questions", "render_state", "run_rules", "truthy"]
+__all__ = ["STATE_FORMAT", "Engine", "RuleContext", "ask_judge", "build_questions",
+           "plan_calls", "render_state", "run_rules", "truthy"]

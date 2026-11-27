@@ -21,7 +21,6 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from memworthy import DictStore, Gate, MemoryLedger
-from memworthy.engine import render_state
 from memworthy.judges.recorded import FixtureFile, bundled_fixture_path
 from memworthy.policy.loader import Policy, PolicyError, load_policy, load_policy_text
 from memworthy.sources.chat import split_messages
@@ -160,7 +159,7 @@ async def run(req: RunRequest, request: Request) -> dict[str, Any]:
     steps = []
     for cand in split_messages([{"role": "user", "content": m["content"]} for m in msgs]):
         [decision] = await gate.aevaluate([cand])
-        label = judge.sources.get(render_state(decision.candidate), "rules")
+        label = judge.source_for(decision.candidate)
         steps.append({
             "decision": decision_view(policy, decision, label),
             "memories": [memory_view(m) for m in await store.all()],
@@ -196,7 +195,7 @@ async def sessions(req: SessionRequest, request: Request) -> dict[str, Any]:
     store, ledger = DictStore(), MemoryLedger()
     gate = Gate(policy, store, judge=judge, ledger=ledger)
     decisions = await gate.aevaluate(ing.candidates)
-    views = [decision_view(policy, d, judge.sources.get(render_state(d.candidate), "rules"))
+    views = [decision_view(policy, d, judge.source_for(d.candidate))
              for d in decisions]
     for v, d in zip(views, decisions, strict=True):
         v["episode_id"] = d.candidate.metadata.get("episode_id")

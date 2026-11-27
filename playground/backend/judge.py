@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from memworthy.engine import render_state
 from memworthy.judges.base import Answer, JudgeError, JudgeResult, Question
 from memworthy.judges.jev import parse_response
 from memworthy.judges.recorded import fixture_key
+from memworthy.models import Candidate
 
 from .limits import LiveLimits
 
@@ -38,6 +40,18 @@ class HybridJudge:
         answers = {k: Answer.model_validate(v) for k, v in entry["answers"].items()}
         return JudgeResult(answers=answers, model=entry.get("model", MODEL),
                            latency_ms=int(entry.get("latency_ms", 0)))
+
+    def source_for(self, candidate: Candidate) -> str:
+        """How the candidate's answers were obtained; "rules" if the judge was not called.
+
+        The state may start with the stored-memories block, so match on the candidate's
+        own rendering at the end of the state.
+        """
+        tail = render_state(candidate)
+        for state, source in self.sources.items():
+            if state == tail or state.endswith("\n\n" + tail):
+                return source
+        return "rules"
 
     async def judge(self, state: str, questions: list[Question]) -> JudgeResult:
         """Recorded, then client-cached live, then a new live call (if allowed)."""
