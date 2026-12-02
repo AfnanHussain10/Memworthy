@@ -27,7 +27,7 @@ from memworthy.policy.loader import Policy, PolicyError, load_policy
 from memworthy.policy.schema import PolicySpec
 from memworthy.stores.dict import DictStore
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     "Answer", "Candidate", "Decision", "DictStore", "Episode", "FoundryDecisionJudge", "Gate",
