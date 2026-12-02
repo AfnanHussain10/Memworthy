@@ -8,6 +8,7 @@ from memworthy.engine import EXISTING_HEADER, plan_calls, questions_hash
 from memworthy.judges.mock import MockJudge
 from memworthy.models import Candidate
 from memworthy.policy.loader import load_policy, load_policy_text
+from memworthy.policy.schema import PolicyTest
 from memworthy.replay import replay_rules
 from memworthy.testing import existing_memories, run_tests
 
@@ -46,10 +47,45 @@ def test_compare_signal_gets_second_call_with_shortlist() -> None:
     assert conflict.options is not None and conflict.options["m0"] == DUP
 
 
-def test_compare_signal_without_shortlist_stays_in_main_call() -> None:
+def test_compare_signal_without_shortlist_is_not_asked() -> None:
     policy = load_policy(POLICY)
     [(state, qs)] = plan_calls(policy, Candidate.from_text(DUP, subject="client"), [])
-    assert "restates" in {q.name for q in qs} and EXISTING_HEADER not in state
+    assert [q.name for q in qs] == ["type", "worth_keeping"]
+    assert EXISTING_HEADER not in state
+
+
+async def test_first_fact_is_judged_not_sent_to_review() -> None:
+    # A judge that refuses compare questions without stored memories (as gpt-6-luna does)
+    # must never be asked them: the first fact about a subject is judged normally.
+    def responder(state: str, questions: list) -> dict:  # type: ignore[type-arg]
+        assert "restates" not in {q.name for q in questions}
+        return {}
+
+    judge = MockJudge(defaults={"type": "fact", "worth_keeping": 0.9}, responder=responder)
+    policy = load_policy(POLICY)
+    [res] = await run_tests(policy, judge, [policy.spec.tests[-1]])
+    assert res.decision.action == "store" and res.decision.error is None
+    assert res.decision.signals["restates"] is None
+    again = replay_rules(policy, res.decision)  # null compare signal is not "missing"
+    assert again.method == "rules" and again.new is not None and again.new.action == "store"
+
+
+async def test_no_questions_left_means_no_judge_call() -> None:
+    text = """\
+policy: p
+version: "1"
+types:
+  fact: A fact
+signals:
+  restates: {noul: "Does this say the same as a stored memory?", compare: true}
+rules:
+  - {name: dup, when: "restates > 0.7 and conflict", then: merge}
+  - {else: store}
+"""
+    judge = MockJudge()
+    policy = load_policy_text(text)
+    [res] = await run_tests(policy, judge, [PolicyTest(input="first fact", expect="store")])
+    assert res.decision.action == "store" and judge.calls == []
 
 
 async def test_restatement_merges_when_judge_sees_stored_memory() -> None:

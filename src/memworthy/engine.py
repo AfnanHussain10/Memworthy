@@ -30,7 +30,8 @@ from memworthy.stores.base import WRITE_ACTIONS, MemoryStore
 
 log = logging.getLogger("memworthy.engine")
 CONFLICT_NONE = "none"
-STATE_FORMAT = 2  # bump when the existing-memories block changes; in questions_hash
+STATE_FORMAT = 3  # bump when the comparison call's state or routing changes; in questions_hash
+# 3: compare signals are skipped (null) when the shortlist is empty.
 # Scoped and placed first: measured on Jev, a bare "Existing memories:" header or the block
 # after the candidate made more signals answer about the stored memories (docs/decisions.md).
 EXISTING_HEADER = ("Already stored memories (for comparison only; every question is about "
@@ -165,9 +166,15 @@ def plan_calls(policy: Policy, candidate: Candidate,
     One call with the plain state, as always; when the shortlist is non-empty and the policy
     has compare signals, those move to a second call whose state starts with the shortlist.
     Kept apart because, measured on Jev, the block in a shared state skewed other signals.
+    With an empty shortlist compare signals are not asked (they stay null): there is nothing
+    to compare against, and judges refuse prompts that assume stored memories exist. No
+    questions at all means no call.
     """
-    questions = build_questions(policy, shortlist)
     compare = compare_names(policy)
+    questions = [q for q in build_questions(policy, shortlist)
+                 if shortlist or q.name not in compare]
+    if not questions:
+        return []
     if not shortlist or not compare:
         return [(render_state(candidate), questions)]
     main = [q for q in questions if q.name not in compare]
@@ -178,6 +185,8 @@ def plan_calls(policy: Policy, candidate: Candidate,
 async def ask_judge(judge: Judge, calls: list[tuple[str, list[Question]]]
                     ) -> tuple[list[Question], JudgeResult]:
     """Run the planned calls concurrently, validate each, and merge their answers."""
+    if not calls:
+        return [], JudgeResult(answers={}, model=None, latency_ms=0)
     results = await asyncio.gather(*(judge.judge(state, qs) for state, qs in calls))
     answers: dict[str, Answer] = {}
     for (_, qs), res in zip(calls, results, strict=True):

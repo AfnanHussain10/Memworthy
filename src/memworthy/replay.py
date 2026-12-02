@@ -91,9 +91,10 @@ def replay_rules(policy: Policy, old: Decision) -> ReplayResult:
                             "decision")
     if old.questions_hash != questions_hash(policy):
         return ReplayResult(old, None, "needs_live", "policy questions changed")
+    no_shortlist = old.signals.get("conflict") is None  # compare signals were not asked
     missing = [n for n, s in policy.model_signals.items()
-               if ctx.signals.get(n) is None and (s.applies_to is None
-                                                   or old.type in s.applies_to)]
+               if ctx.signals.get(n) is None and not (s.compare and no_shortlist)
+               and (s.applies_to is None or old.type in s.applies_to)]
     if missing:
         return ReplayResult(old, None, "needs_live",
                             f"no recorded value for {', '.join(missing)}")

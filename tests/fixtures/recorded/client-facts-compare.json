@@ -1287,6 +1287,70 @@
    "latency_ms": 990,
    "recorded_at": "2026-11-27T11:16:52.915842+00:00"
   },
+  "81cdfb218a932df1851d707c470ae73bf1053f9a9a7ca04c63adcb6bf2671001": {
+   "state": "New message: The client's budget is 2 million AED.\nAbout: client\nSource: user message",
+   "questions": [
+    {
+     "name": "type",
+     "kind": "choice",
+     "prompt": "What kind of information is this?",
+     "options": {
+      "fact": "A fact about the client (budget, location, requirements, timeline, contacts)",
+      "noise": "Small talk or nothing worth keeping"
+     },
+     "levels": null
+    },
+    {
+     "name": "worth_keeping",
+     "kind": "noul",
+     "prompt": "Is this a fact about the client worth remembering?",
+     "options": null,
+     "levels": null
+    }
+   ],
+   "model": "jev-1.13.0",
+   "answers": {
+    "type": {
+     "name": "type",
+     "value": "fact",
+     "probabilities": {
+      "fact": 1.0,
+      "noise": 0.0
+     },
+     "confidence": 1.0
+    },
+    "worth_keeping": {
+     "name": "worth_keeping",
+     "value": 0.92,
+     "probabilities": null,
+     "confidence": null
+    }
+   },
+   "raw": {
+    "model": "jev-1.13.0",
+    "answers": {
+     "type": {
+      "type": "choice",
+      "choice": "fact",
+      "confidence": 1.0,
+      "probabilities": {
+       "fact": 1.0,
+       "noise": 0.0
+      }
+     },
+     "worth_keeping": {
+      "type": "noul",
+      "noul": 0.92
+     }
+    },
+    "usage": {
+     "input_tokens": 365,
+     "output_tokens": 51
+    }
+   },
+   "latency_ms": 537,
+   "recorded_at": "2026-12-02T09:55:41.036364+00:00"
+  },
   "838ded3e8c373d8f00895f851ace2718bb7fa3cbf8680d0bd9b82a0f0b9b383e": {
    "state": "New message: Their office is in Dubai Marina.\nAbout: client\nSource: user message",
    "questions": [
